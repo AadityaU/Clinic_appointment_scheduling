@@ -1,0 +1,14 @@
+export enum Role {
+  FRONT_DESK = "FRONT_DESK",
+  PROVIDER = "PROVIDER",
+}
+
+export enum AppointmentStatus {
+  OPEN = "OPEN",
+  REQUESTED = "REQUESTED",
+  CONFIRMED = "CONFIRMED",
+  CHECKED_IN = "CHECKED_IN",
+  COMPLETED = "COMPLETED",
+  NO_SHOW = "NO_SHOW",
+  CANCELLED = "CANCELLED",
+}

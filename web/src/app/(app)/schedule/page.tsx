@@ -9,6 +9,7 @@ import {
   type ScheduleSlot,
 } from "@clinic/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useState } from "react";
 import {
   ReassignDialog,
@@ -206,6 +207,12 @@ export default function SchedulePage() {
                         </div>
 
                         <div className="mt-3 flex flex-wrap gap-2">
+                          <Link
+                            href={`/appointments/${slot.id}`}
+                            className="rounded border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                          >
+                            Details
+                          </Link>
                           {!isArchived && isOpen && (
                             <>
                               <button

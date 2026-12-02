@@ -20,3 +20,8 @@ Concise summary of each phase implemented so far.
 - **Key security details:**
   - Login always returns a generic `"invalid email or password"` `401` error so attackers cannot enumerate valid emails.
   - Next.js `middleware.ts` redirects unauthenticated requests without `clinic_session` to `/login`, and `(app)/layout.tsx` forwards incoming cookies to `GET /api/auth/me` on the server to verify the session and load the user.
+
+## Phase 3 — Server-Side Permission Policy
+- **What:** Implemented pure role/ownership policy functions in `server/src/domain/policy.ts` (`canCreateSlotFor`, `canEditSlot`, `canArchiveSlot`, `canViewAppointment`, `canTransition`, `canReassign`, `canManageCareTeam`, `canWriteNote`, `canEditNote`, plus `assertPolicy` throwing `ForbiddenError` 403) with full matrix tests in `policy.test.ts`.
+- **Key rule:** Permissions live on the server as pure functions tested independently of HTTP/DB; front desk manages clinic-wide scheduling/confirmations/reassignments, scheduling providers run their own visits, supporting providers can view and write notes, and only note authors can edit their notes.
+

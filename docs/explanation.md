@@ -25,3 +25,11 @@ Concise summary of each phase implemented so far.
 - **What:** Implemented pure role/ownership policy functions in `server/src/domain/policy.ts` (`canCreateSlotFor`, `canEditSlot`, `canArchiveSlot`, `canViewAppointment`, `canTransition`, `canReassign`, `canManageCareTeam`, `canWriteNote`, `canEditNote`, plus `assertPolicy` throwing `ForbiddenError` 403) with full matrix tests in `policy.test.ts`.
 - **Key rule:** Permissions live on the server as pure functions tested independently of HTTP/DB; front desk manages clinic-wide scheduling/confirmations/reassignments, scheduling providers run their own visits, supporting providers can view and write notes, and only note authors can edit their notes.
 
+## Phase 4 — Appointment Slots & Schedule View
+- **What:** Added slot CRUD (`POST /api/slots`, `PATCH /api/slots/:id`), `archive` / `restore`, `reassign` (`FRONT_DESK` only), `request` (`OPEN -> REQUESTED` with existing or new patient), `GET /api/schedule`, and `/api/providers` + `/api/patients` pickers, plus the `/schedule` UI page and modal dialogs.
+- **Key mechanisms:**
+  - Wall-clock `date` + `startTime` are converted from `CLINIC_TZ` to UTC `timestamptz` on the server via `date-fns-tz`.
+  - Overlap pre-checks and Postgres `23P01` exclusion-constraint catches both return a friendly `409 ConflictError`.
+  - Every mutation writes its corresponding `appointment_events` row (`CREATED`, `SLOT_EDITED`, `ARCHIVED`, `RESTORED`, `REASSIGNED`, `STATUS_CHANGED`) inside the same `prisma.$transaction`.
+
+

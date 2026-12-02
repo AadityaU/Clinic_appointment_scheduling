@@ -42,3 +42,9 @@
 - **Rejected:** Updating the earlier `NOTE_ADDED` event (blocked by the DB trigger anyway) or adding a `NOTE_EDITED` enum migration immediately.
 - **Why:** Preserves a strictly append-only timeline of what was originally written while keeping the schema clean until we decide whether edits also need timeline entries.
 
+## 7. Single-query unified provider list and `?all=true` provider picker
+- **Chose:** `getMyAppointments` uses one Prisma `findMany` + `count` with `OR: [{ providerId }, { supportingProviders: { some: { providerId } } }]` and derives `myRole` per row; `GET /api/providers?all=true` lets scheduling providers pick colleagues for care teams while default `GET /api/providers` stays scoped to self for slot creation.
+- **Rejected:** Running two queries (scheduled + supporting) and merging/paginating in JS, or exposing all providers in the slot-creation dropdown.
+- **Why:** Single-query pagination stays accurate in SQL, and keeping default `GET /api/providers` scoped prevents providers from seeing other providers in the slot-creation form.
+
+

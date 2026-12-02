@@ -42,7 +42,7 @@ Mark each honestly. Partial is fine — say what is partial.
 | 2 | Appointment slots | Done | Slot CRUD, archive/restore, reassign, request, `/schedule` view, overlap `23P01` handling |
 | 3 | Visit notes | Done | Care-team providers add notes (`POST /api/appointments/:id/notes`), authors edit (`PATCH /api/notes/:id`), shown oldest-first |
 | 4 | Appointment status | Done | `appointmentStateMachine.ts` (56 tests), optimistic concurrency, `/appointments/[id]` UI |
-| 5 | Care team | Not done | Schema table exists; routes/UI planned for Phase 7 |
+| 5 | Care team | Done | Add/remove supporting providers (`SUPPORT_ADDED`/`SUPPORT_REMOVED`), unified `GET /api/me/appointments` with `myRole`, `/my-appointments` UI |
 | 6 | Finding appointments | Not done | Planned for Phase 8 |
 | 7 | Bulk availability generation | Not done | Planned for Phase 9 |
 | 8 | A dashboard | Not done | Planned for Phase 10 |

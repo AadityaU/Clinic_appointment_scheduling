@@ -42,6 +42,11 @@ Concise summary of each phase implemented so far.
 - **What:** Added `GET/POST /api/appointments/:id/notes` (oldest-first, care-team providers only), `PATCH /api/notes/:id` (author only), `GET /api/appointments/:id/timeline` (chronological with actor name/role), and `NotesAndTimeline.tsx` on `/appointments/[id]`.
 - **Key guarantee:** Adding a note writes a `NOTE_ADDED` event snapshotting author, time, and text in the same transaction; editing a note only updates `visit_notes` and never alters the append-only event log.
 
+## Phase 7 — Care Team & Supporting Providers
+- **What:** Added `POST /api/appointments/:id/supporting`, `DELETE /api/appointments/:id/supporting/:providerId`, `GET /api/me/appointments`, `CareTeamPanel.tsx` on `/appointments/[id]`, and `/my-appointments` for providers.
+- **Key details:** Rejects adding the scheduling provider as supporting (`422`), deletes only the join row while keeping `SUPPORT_ADDED`/`SUPPORT_REMOVED` history, and fetches the unified provider list (`SCHEDULING` or `SUPPORTING`) in one paginated SQL query.
+
+
 
 
 

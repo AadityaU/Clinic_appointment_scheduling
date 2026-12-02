@@ -96,3 +96,16 @@ Added `shared/src/schemas/notes.ts`, `server/src/services/notes.ts`, `server/src
 ### What I corrected
 Nothing failed; `build`, `typecheck`, `lint`, and all 90 unit/route tests passed (`db.integration.test.ts` still skipped without `DATABASE_URL`).
 
+## Phase 7 — Care Team and Supporting Providers
+
+### Prompt
+> PHASE 7 — Care team / supporting providers (Goal 5).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 7)
+
+### What I got
+Added `shared/src/schemas/careTeam.ts`, `server/src/services/careTeam.ts`, `server/src/routes/careTeam.ts` (`POST /api/appointments/:id/supporting`, `DELETE /api/appointments/:id/supporting/:providerId`, `GET /api/me/appointments`), 6 supertest cases in `careTeam.test.ts`, `CareTeamPanel.tsx` on `/appointments/[id]`, and `/my-appointments` for providers.
+
+### What I corrected
+Nothing failed; `build`, `typecheck`, `lint`, and all 96 unit/route tests passed (`careTeam.test.ts` 6/6).
+
+

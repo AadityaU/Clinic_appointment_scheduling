@@ -1,7 +1,7 @@
 "use client";
 
-import { Role, type AuthUser } from "@clinic/shared";
-import { useMutation } from "@tanstack/react-query";
+import { Role, type AlertCountResponse, type AuthUser } from "@clinic/shared";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
@@ -16,6 +16,16 @@ export function AppShell({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+
+  const isFrontDesk = user.role === Role.FRONT_DESK;
+
+  const { data: alertCountData } = useQuery({
+    queryKey: ["alerts", "count"],
+    queryFn: () => apiFetch<AlertCountResponse>("/api/alerts/count"),
+    enabled: isFrontDesk,
+    refetchInterval: 60_000,
+    refetchOnWindowFocus: true,
+  });
 
   const logoutMutation = useMutation({
     mutationFn: () =>
@@ -83,6 +93,23 @@ export function AppShell({
                   }
                 >
                   My Appointments
+                </Link>
+              )}
+              {isFrontDesk && (
+                <Link
+                  href="/alerts"
+                  className={`flex items-center gap-1.5 ${
+                    pathname.startsWith("/alerts")
+                      ? "font-medium text-slate-900"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <span>Alerts</span>
+                  {alertCountData && alertCountData.count > 0 && (
+                    <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white">
+                      {alertCountData.count}
+                    </span>
+                  )}
                 </Link>
               )}
             </nav>

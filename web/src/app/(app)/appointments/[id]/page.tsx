@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { NotesAndTimeline } from "@/components/NotesAndTimeline";
 import { ApiError, apiFetch } from "@/lib/api";
 
 const ACTION_LABEL: Record<AppointmentStatus, string> = {
@@ -43,9 +44,10 @@ export default function AppointmentDetailPage() {
         method: "POST",
         body: JSON.stringify(payload),
       }),
-    onSuccess: (updated) => {
+      onSuccess: (updated) => {
       queryClient.setQueryData(["appointment", id], updated);
       queryClient.invalidateQueries({ queryKey: ["schedule"] });
+      queryClient.invalidateQueries({ queryKey: ["appointment-timeline", id] });
       setCancelOpen(false);
       setCancelReason("");
       setToast({
@@ -214,6 +216,8 @@ export default function AppointmentDetailPage() {
           </div>
         </div>
       )}
+
+      {appt && <NotesAndTimeline appointmentId={appt.id} onNotify={setToast} />}
 
       {cancelOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">

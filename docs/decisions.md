@@ -52,5 +52,11 @@
 - **Rejected:** Dynamic property lookup or overriding `providerId` when a provider passes `providerId=other`.
 - **Why:** Eliminates arbitrary sort injection and ensures a provider passing `providerId=other` still only sees appointments where they are a supporting provider, never unrelated clinic rows.
 
+## 9. Bulk slot `createMany` with per-row `23P01` fallback and 1000-slot cap
+- **Chose:** `expandPattern()` caps expansion at 1000 slots (`422`), `bulkCreateSlots` pre-partitions candidates against one range query and inserts via `createMany`, falling back to per-row inserts if a concurrent `23P01` exclusion error still occurs.
+- **Rejected:** Always inserting row-by-row (slow on Neon/Supabase) or failing the entire batch on a single collision.
+- **Why:** Keeps normal bulk runs to two `createMany` statements (`appointments` + `appointment_events`) while still returning a per-slot skip report under race conditions.
+
+
 
 

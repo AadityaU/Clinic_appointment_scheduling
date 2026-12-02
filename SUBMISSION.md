@@ -44,7 +44,7 @@ Mark each honestly. Partial is fine — say what is partial.
 | 4 | Appointment status | Done | `appointmentStateMachine.ts` (56 tests), optimistic concurrency, `/appointments/[id]` UI |
 | 5 | Care team | Done | Add/remove supporting providers (`SUPPORT_ADDED`/`SUPPORT_REMOVED`), unified `GET /api/me/appointments` with `myRole`, `/my-appointments` UI |
 | 6 | Finding appointments | Done | Server-side search (`q`), provider/status/date filters, whitelisted sort, offset pagination, URL-driven `/appointments` UI |
-| 7 | Bulk availability generation | Not done | Planned for Phase 9 |
+| 7 | Bulk availability generation | Done | `expandPattern()` (DST-safe, 1000-slot cap), `POST /api/slots/bulk` with skip report, `GET /api/schedule/export` CSV, `/schedule/bulk` UI |
 | 8 | A dashboard | Not done | Planned for Phase 10 |
 | 9 | History you cannot rewrite | Done | `appointment_events` append-only trigger, `GET /api/appointments/:id/timeline`, timeline UI in `CLINIC_TZ` |
 | 10 | Unconfirmed alerts | Not done | Schema table exists; logic/routes/UI planned for Phase 11 |

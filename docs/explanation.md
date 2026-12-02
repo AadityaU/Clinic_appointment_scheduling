@@ -50,6 +50,11 @@ Concise summary of each phase implemented so far.
 - **What:** Added `GET /api/appointments` (`listAppointments` in `server/src/services/appointments.ts`) with zod-validated query params, SQL filtering/sorting/pagination in a single `$transaction`, and `/appointments` UI with URL-driven filters and debounced search.
 - **Key details:** Providers are always scoped server-side via `AND` (`providerId` or supporting provider) even when passing `providerId=other`, and `errors.ts` was updated to catch `ZodError` instances thrown by `@clinic/shared` schemas.
 
+## Phase 9 — Bulk Availability Generation & CSV Export
+- **What:** Added `expandPattern()` (DST-safe in `CLINIC_TZ`, capped at 1000 slots), `POST /api/slots/bulk` (`FRONT_DESK` only) returning `{ created, skipped }`, `GET /api/schedule/export` (`text/csv`), `/schedule/bulk` pattern builder, and `Export CSV` link on `/schedule`.
+- **Key details:** Pre-partitions candidates against existing active bookings in one query, bulk-inserts with `createMany` + `CREATED` events in one transaction, and falls back to per-row inserts if `23P01` still fires concurrently.
+
+
 
 
 

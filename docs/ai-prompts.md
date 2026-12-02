@@ -120,5 +120,18 @@ Added `appointmentListQuerySchema` and response types in `shared/`, `listAppoint
 ### What I corrected
 `appointments.test.ts` caught a `500` instead of `400` on `pageSize=101` because `err instanceof ZodError` in `server/src/middleware/errors.ts` missed `ZodError` instances thrown by schemas compiled in `@clinic/shared`. Fixed `errors.ts` to also match `err.name === "ZodError" && "issues" in err`; all 100 tests across 9 files (including the 2 Neon DB integration tests) then passed.
 
+## Phase 9 — Bulk Availability Generation and CSV Export
+
+### Prompt
+> PHASE 9 — Bulk availability generation + CSV export (Goal 7).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 9)
+
+### What I got
+Added `shared/src/schemas/bulk.ts`, `expandPattern()` in `server/src/domain/expandPattern.ts` (3 unit tests including DST spring-forward and 1000-slot cap), `bulkCreateSlots` + `exportScheduleCsv` in `server/src/services/bulkSlots.ts`, `POST /api/slots/bulk` and `GET /api/schedule/export` in `routes/slots.ts`, 4 supertest cases in `bulkSlots.test.ts`, `/schedule/bulk`, and the `Export CSV` link on `/schedule`.
+
+### What I corrected
+Nothing failed in the Phase 9 code; `build`, `typecheck`, `lint`, and all 105 unit/route tests passed (`db.integration.test.ts` initially timed out at 5s on Neon pooler cold start during the combined run, then passed 2/2 when run directly).
+
+
 
 

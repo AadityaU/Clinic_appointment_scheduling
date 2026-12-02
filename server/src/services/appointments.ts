@@ -1,8 +1,14 @@
 import {
   AppointmentStatus,
+  Role,
   type AppointmentDetailResponse,
+  type AppointmentListQuery,
+  type AppointmentListResponse,
+  type AppointmentSortField,
   type AuthUser,
+  type SortDirection,
 } from "@clinic/shared";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "../db";
 import {
   allowedNextStatuses,
@@ -14,11 +20,119 @@ import {
   canViewAppointment,
 } from "../domain/policy";
 import {
+  clinicDayRangeUtc,
   formatClinicDate,
   formatClinicTime,
   getClinicTz,
 } from "../lib/clinicTime";
 import { ConflictError, NotFoundError } from "../middleware/errors";
+
+function buildOrderBy(
+  sort: AppointmentSortField,
+  dir: SortDirection
+): Prisma.AppointmentOrderByWithRelationInput[] {
+  switch (sort) {
+    case "status":
+      return [{ status: dir }, { startsAt: "asc" }];
+    case "provider":
+      return [{ provider: { displayName: dir } }, { startsAt: "asc" }];
+    case "startsAt":
+    default:
+      return [{ startsAt: dir }];
+  }
+}
+
+export async function listAppointments(
+  actor: AuthUser,
+  query: AppointmentListQuery
+): Promise<AppointmentListResponse> {
+  if (actor.role === Role.PROVIDER && !actor.providerId) {
+    return { items: [], total: 0, page: query.page, pageSize: query.pageSize };
+  }
+
+  const andConditions: Prisma.AppointmentWhereInput[] = [];
+
+  // Goal 6: Exclude archived by default; only front desk may include archived rows.
+  if (!(actor.role === Role.FRONT_DESK && query.includeArchived)) {
+    andConditions.push({ archivedAt: null });
+  }
+
+  // Goal 1 & 6: Providers are always scoped server-side to their own + supporting appointments.
+  if (actor.role === Role.PROVIDER && actor.providerId) {
+    andConditions.push({
+      OR: [
+        { providerId: actor.providerId },
+        { supportingProviders: { some: { providerId: actor.providerId } } },
+      ],
+    });
+  }
+
+  if (query.providerId) {
+    andConditions.push({ providerId: query.providerId });
+  }
+
+  if (query.status) {
+    andConditions.push({ status: query.status });
+  }
+
+  if (query.q) {
+    andConditions.push({
+      patient: {
+        fullName: { contains: query.q, mode: "insensitive" },
+      },
+    });
+  }
+
+  if (query.from) {
+    const { dayStart } = clinicDayRangeUtc(query.from);
+    andConditions.push({ startsAt: { gte: dayStart } });
+  }
+
+  if (query.to) {
+    const { dayEnd } = clinicDayRangeUtc(query.to);
+    andConditions.push({ startsAt: { lt: dayEnd } });
+  }
+
+  const where: Prisma.AppointmentWhereInput =
+    andConditions.length > 0 ? { AND: andConditions } : {};
+
+  const orderBy = buildOrderBy(query.sort, query.dir);
+
+  const [rows, total] = await prisma.$transaction([
+    prisma.appointment.findMany({
+      where,
+      orderBy,
+      skip: (query.page - 1) * query.pageSize,
+      take: query.pageSize,
+      include: {
+        provider: { select: { displayName: true } },
+        patient: { select: { fullName: true } },
+      },
+    }),
+    prisma.appointment.count({ where }),
+  ]);
+
+  return {
+    items: rows.map((row) => ({
+      id: row.id,
+      providerId: row.providerId,
+      providerName: row.provider.displayName,
+      patientId: row.patientId,
+      patientName: row.patient?.fullName ?? null,
+      startsAt: row.startsAt.toISOString(),
+      endsAt: row.endsAt.toISOString(),
+      dateLocal: formatClinicDate(row.startsAt),
+      startTimeLocal: formatClinicTime(row.startsAt),
+      endTimeLocal: formatClinicTime(row.endsAt),
+      durationMinutes: row.durationMinutes,
+      status: row.status as AppointmentStatus,
+      archivedAt: row.archivedAt ? row.archivedAt.toISOString() : null,
+    })),
+    total,
+    page: query.page,
+    pageSize: query.pageSize,
+  };
+}
 
 export async function getAppointmentDetail(
   actor: AuthUser,

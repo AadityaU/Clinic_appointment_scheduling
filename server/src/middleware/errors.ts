@@ -66,8 +66,12 @@ export function errorHandler(
     return;
   }
 
-  if (err instanceof ZodError) {
-    const firstIssue = err.issues[0];
+  if (
+    err instanceof ZodError ||
+    (err instanceof Error && err.name === "ZodError" && "issues" in err)
+  ) {
+    const zodErr = err as ZodError;
+    const firstIssue = zodErr.issues[0];
     const path = firstIssue?.path.join(".");
     const detail = firstIssue ? `${path ? `${path}: ` : ""}${firstIssue.message}` : "Invalid request";
     res.status(400).json({

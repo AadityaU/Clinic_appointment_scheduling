@@ -19,7 +19,13 @@ export {
 } from "./schemas/slots";
 export {
   transitionAppointmentSchema,
+  appointmentListQuerySchema,
   type TransitionAppointmentInput,
+  type AppointmentListQuery,
+  type AppointmentSortField,
+  type SortDirection,
+  type AppointmentListItem,
+  type AppointmentListResponse,
   type AppointmentDetailResponse,
 } from "./schemas/appointments";
 export {

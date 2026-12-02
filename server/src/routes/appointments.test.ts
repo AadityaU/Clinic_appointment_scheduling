@@ -7,17 +7,25 @@ import { SESSION_COOKIE_NAME, signSessionToken } from "../lib/session";
 const {
   mockUserFindUnique,
   mockAppointmentFindUnique,
+  mockAppointmentFindMany,
+  mockAppointmentCount,
   mockTransaction,
 } = vi.hoisted(() => ({
   mockUserFindUnique: vi.fn(),
   mockAppointmentFindUnique: vi.fn(),
+  mockAppointmentFindMany: vi.fn(),
+  mockAppointmentCount: vi.fn(),
   mockTransaction: vi.fn(),
 }));
 
 vi.mock("../db", () => ({
   prisma: {
     user: { findUnique: mockUserFindUnique },
-    appointment: { findUnique: mockAppointmentFindUnique },
+    appointment: {
+      findUnique: mockAppointmentFindUnique,
+      findMany: mockAppointmentFindMany,
+      count: mockAppointmentCount,
+    },
     $transaction: mockTransaction,
   },
 }));
@@ -209,5 +217,56 @@ describe("Appointment detail & transition routes", () => {
       error: "CONFLICT",
       message: "status changed by someone else, refresh",
     });
+  });
+
+  it("scopes GET /api/appointments for providers even when providerId=other and includeArchived=true are passed", async () => {
+    const cookie = await cookieFor("user-prov-1", Role.PROVIDER, PROV_1);
+    mockAppointmentFindMany.mockReturnValueOnce("findMany-query");
+    mockAppointmentCount.mockReturnValueOnce("count-query");
+    mockTransaction.mockResolvedValueOnce([[], 0]);
+
+    const res = await request(app)
+      .get(
+        `/api/appointments?providerId=${PROV_2}&includeArchived=true&q=rohan&sort=provider&dir=asc&page=1&pageSize=20`
+      )
+      .set("Cookie", cookie);
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({
+      items: [],
+      total: 0,
+      page: 1,
+      pageSize: 20,
+    });
+
+    const findManyArg = mockAppointmentFindMany.mock.calls[0]?.[0];
+    expect(findManyArg.where.AND).toEqual(
+      expect.arrayContaining([
+        { archivedAt: null },
+        {
+          OR: [
+            { providerId: PROV_1 },
+            { supportingProviders: { some: { providerId: PROV_1 } } },
+          ],
+        },
+        { providerId: PROV_2 },
+        { patient: { fullName: { contains: "rohan", mode: "insensitive" } } },
+      ])
+    );
+    expect(findManyArg.orderBy).toEqual([
+      { provider: { displayName: "asc" } },
+      { startsAt: "asc" },
+    ]);
+  });
+
+  it("rejects pageSize > 100 with 400 validation error", async () => {
+    const cookie = await cookieFor("user-fd-1", Role.FRONT_DESK, null);
+
+    const res = await request(app)
+      .get("/api/appointments?pageSize=101")
+      .set("Cookie", cookie);
+
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe("VALIDATION_ERROR");
   });
 });

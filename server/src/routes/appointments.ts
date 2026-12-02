@@ -1,8 +1,12 @@
-import { transitionAppointmentSchema } from "@clinic/shared";
+import {
+  appointmentListQuerySchema,
+  transitionAppointmentSchema,
+} from "@clinic/shared";
 import { Router } from "express";
 import { z } from "zod";
 import {
   getAppointmentDetail,
+  listAppointments,
   transitionAppointment,
 } from "../services/appointments";
 
@@ -11,6 +15,16 @@ const idParamSchema = z.object({
 });
 
 export const appointmentsRouter = Router();
+
+appointmentsRouter.get("/", async (req, res, next) => {
+  try {
+    const query = appointmentListQuerySchema.parse(req.query);
+    const result = await listAppointments(req.user!, query);
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
 
 appointmentsRouter.get("/:id", async (req, res, next) => {
   try {

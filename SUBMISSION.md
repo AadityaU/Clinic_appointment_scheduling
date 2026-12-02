@@ -43,7 +43,7 @@ Mark each honestly. Partial is fine — say what is partial.
 | 3 | Visit notes | Done | Care-team providers add notes (`POST /api/appointments/:id/notes`), authors edit (`PATCH /api/notes/:id`), shown oldest-first |
 | 4 | Appointment status | Done | `appointmentStateMachine.ts` (56 tests), optimistic concurrency, `/appointments/[id]` UI |
 | 5 | Care team | Done | Add/remove supporting providers (`SUPPORT_ADDED`/`SUPPORT_REMOVED`), unified `GET /api/me/appointments` with `myRole`, `/my-appointments` UI |
-| 6 | Finding appointments | Not done | Planned for Phase 8 |
+| 6 | Finding appointments | Done | Server-side search (`q`), provider/status/date filters, whitelisted sort, offset pagination, URL-driven `/appointments` UI |
 | 7 | Bulk availability generation | Not done | Planned for Phase 9 |
 | 8 | A dashboard | Not done | Planned for Phase 10 |
 | 9 | History you cannot rewrite | Done | `appointment_events` append-only trigger, `GET /api/appointments/:id/timeline`, timeline UI in `CLINIC_TZ` |

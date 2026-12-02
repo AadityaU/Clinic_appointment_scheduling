@@ -46,6 +46,11 @@ Concise summary of each phase implemented so far.
 - **What:** Added `POST /api/appointments/:id/supporting`, `DELETE /api/appointments/:id/supporting/:providerId`, `GET /api/me/appointments`, `CareTeamPanel.tsx` on `/appointments/[id]`, and `/my-appointments` for providers.
 - **Key details:** Rejects adding the scheduling provider as supporting (`422`), deletes only the join row while keeping `SUPPORT_ADDED`/`SUPPORT_REMOVED` history, and fetches the unified provider list (`SCHEDULING` or `SUPPORTING`) in one paginated SQL query.
 
+## Phase 8 — Server-Side Appointment Search, Filter, Sort & Pagination
+- **What:** Added `GET /api/appointments` (`listAppointments` in `server/src/services/appointments.ts`) with zod-validated query params, SQL filtering/sorting/pagination in a single `$transaction`, and `/appointments` UI with URL-driven filters and debounced search.
+- **Key details:** Providers are always scoped server-side via `AND` (`providerId` or supporting provider) even when passing `providerId=other`, and `errors.ts` was updated to catch `ZodError` instances thrown by `@clinic/shared` schemas.
+
+
 
 
 

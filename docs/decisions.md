@@ -47,4 +47,10 @@
 - **Rejected:** Running two queries (scheduled + supporting) and merging/paginating in JS, or exposing all providers in the slot-creation dropdown.
 - **Why:** Single-query pagination stays accurate in SQL, and keeping default `GET /api/providers` scoped prevents providers from seeing other providers in the slot-creation form.
 
+## 8. Whitelisted sort map and `AND` provider scoping in `/api/appointments`
+- **Chose:** `buildOrderBy` in `server/src/services/appointments.ts` maps `"startsAt" | "status" | "provider"` to static Prisma `orderBy` objects, and provider scoping is added to `AND` alongside any `providerId` query filter.
+- **Rejected:** Dynamic property lookup or overriding `providerId` when a provider passes `providerId=other`.
+- **Why:** Eliminates arbitrary sort injection and ensures a provider passing `providerId=other` still only sees appointments where they are a supporting provider, never unrelated clinic rows.
+
+
 

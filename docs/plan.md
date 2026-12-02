@@ -14,7 +14,7 @@ I split the work into small, verifiable phases from `docs/ANTIGRAVITY_STARTER.md
 | Phase 5 | State machine (`appointmentStateMachine.ts`), transitions, `/appointments/[id]` | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 6 | Visit notes + immutable timeline UI | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 7 | Care team (supporting providers) + unified provider list | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
-| Phase 8 | Server-side search, filters, sort, pagination | — | *(to fill)* | — | Not started |
+| Phase 8 | Server-side search, filters, sort, pagination | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 9 | Bulk slot generation + CSV export | — | *(to fill)* | — | Not started |
 | Phase 10 | Dashboard metrics + 8-week no-show chart | — | *(to fill)* | — | Not started |
 | Phase 11 | Unconfirmed alerts + final-hour reappearance | — | *(to fill)* | — | Not started |
@@ -24,4 +24,4 @@ I split the work into small, verifiable phases from `docs/ANTIGRAVITY_STARTER.md
 
 ## Why this order
 - **Schema and policy before UI:** Getting double-booking exclusion, append-only events, and role checks right in `server/` first avoids retrofitting permissions onto UI endpoints later.
-- **Deferred:** Search/pagination, bulk generation, CSV export, dashboard, and unconfirmed alerts are queued for Phases 8–11.
+- **Deferred:** Bulk generation, CSV export, dashboard, and unconfirmed alerts are queued for Phases 9–11.

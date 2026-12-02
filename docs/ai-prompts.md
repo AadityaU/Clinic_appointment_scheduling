@@ -108,4 +108,17 @@ Added `shared/src/schemas/careTeam.ts`, `server/src/services/careTeam.ts`, `serv
 ### What I corrected
 Nothing failed; `build`, `typecheck`, `lint`, and all 96 unit/route tests passed (`careTeam.test.ts` 6/6).
 
+## Phase 8 — Appointment List with Server-Side Search
+
+### Prompt
+> PHASE 8 — Appointment list with server-side search (Goal 6).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 8)
+
+### What I got
+Added `appointmentListQuerySchema` and response types in `shared/`, `listAppointments` and `GET /api/appointments` in `server/`, 2 new supertest cases in `appointments.test.ts`, and `/appointments` with URL-driven filters, debounced search, sortable headers, and pagination.
+
+### What I corrected
+`appointments.test.ts` caught a `500` instead of `400` on `pageSize=101` because `err instanceof ZodError` in `server/src/middleware/errors.ts` missed `ZodError` instances thrown by schemas compiled in `@clinic/shared`. Fixed `errors.ts` to also match `err.name === "ZodError" && "issues" in err`; all 100 tests across 9 files (including the 2 Neon DB integration tests) then passed.
+
+
 

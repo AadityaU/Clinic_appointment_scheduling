@@ -3,7 +3,7 @@ services:
     name: clinic-scheduling-api
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build -w shared && npm run build -w server && npx --prefix server prisma generate
+    buildCommand: npm install --include=dev && npm run build -w shared && npm run build -w server && npx --prefix server prisma generate
     startCommand: npm run start -w server
     envVars:
       - key: NODE_ENV

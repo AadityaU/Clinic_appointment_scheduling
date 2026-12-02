@@ -19,9 +19,9 @@ I split the work into small, verifiable phases from `docs/ANTIGRAVITY_STARTER.md
 | Phase 10 | Dashboard metrics + 8-week no-show chart | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 11 | Unconfirmed alerts + final-hour reappearance | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 12 | Realistic demo seed relative to `now` | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
-| Phase 13 | Hardening pass + 403 matrix tests | — | *(to fill)* | — | Not started |
+| Phase 13 | Hardening pass + 403 matrix tests | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 14 | Deployment (Supabase, Render, Vercel) | — | *(to fill)* | — | Not started |
 
 ## Why this order
 - **Schema and policy before UI:** Getting double-booking exclusion, append-only events, and role checks right in `server/` first avoids retrofitting permissions onto UI endpoints later.
-- **Deferred:** Hardening pass and deployment are queued for Phases 13–14.
+- **Deferred:** Production deployment is queued for Phase 14.

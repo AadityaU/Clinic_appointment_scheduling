@@ -66,6 +66,11 @@ Concise summary of each phase implemented so far.
 - **What:** Replaced the minimal seed in `server/prisma/seed.ts` with an idempotent, relative-to-`now` physio clinic dataset (2 front-desk, 4 providers, 60 patients, 119 historical/today/next-24h appointments, and 264 open slots via `bulkCreateSlots()`).
 - **Key details:** Uses `TRUNCATE ... CASCADE` to bypass the row-level `BEFORE DELETE` trigger on `appointment_events` safely and varies weekly no-show rates so the 8-week chart has shape.
 
+## Phase 13 — Review & Hardening
+- **What:** Audited all 10 goals, added zod validation on `/api/providers` and a JSON 404 handler for `/api/*`, added loading/empty/error states on `/schedule/bulk` and `NotesAndTimeline.tsx`, and added `providerPermissions.test.ts` (`provider cannot…` 403 suite).
+- **Key details:** Verified zero `console.log`/TODOs and confirmed `build`, `typecheck`, `lint`, and all 121 unit/route tests pass.
+
+
 
 
 

@@ -168,6 +168,19 @@ Rewrote `server/prisma/seed.ts` to wipe with `TRUNCATE ... CASCADE`, seed 2 fron
 ### What I corrected
 `npx prisma db seed` timed out at 5s on Neon pooler's default connect timeout; adding `connect_timeout=30` to `DATABASE_URL` in `server/.env` fixed it and the seed completed cleanly.
 
+## Phase 13 — Review and Hardening
+
+### Prompt
+> PHASE 13 — Review and hardening. Don't add features.
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 13)
+
+### What I got
+Audited all 10 goals, Express routes, and web UI states. Added `providersQuerySchema` zod validation and a JSON 404 `/api` fallback (`6fb682e`), added loading/empty/error states on `/schedule/bulk` and `NotesAndTimeline.tsx` (`ef550de`), and added the 6-case `provider cannot…` 403 supertest suite in `providerPermissions.test.ts` (`8bd90cf`).
+
+### What I corrected
+The initial audit found `GET /api/providers` reading `req.query.all` without zod, unmatched `/api/*` paths returning HTML 404s instead of JSON `{ error, message }`, and missing loading/error states on `/schedule/bulk` and `NotesAndTimeline.tsx`. After fixing those, `npm run build`, `typecheck`, `lint`, and all 121 unit/route tests passed.
+
+
 
 
 

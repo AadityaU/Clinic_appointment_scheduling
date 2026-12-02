@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: clinic-scheduling-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build -w shared && npm run build -w server && npx --prefix server prisma generate
+    startCommand: npm run start -w server
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLINIC_TZ
+        value: Asia/Kolkata
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

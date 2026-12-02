@@ -9,7 +9,8 @@ Fill this in and commit it. This is the first file we open.
 
 ## Notes for the reviewer
 
-*(To be updated after deployment in Phase 14.)*
+- **Cold start:** The Express API is hosted on Render's free tier, which sleeps after 15 minutes of inactivity. The first request after an idle period can take ~45–60 seconds to wake up.
+- **Timezone:** All clinic schedules and dashboard boundaries use `CLINIC_TZ=Asia/Kolkata`.
 
 ## Demo credentials
 

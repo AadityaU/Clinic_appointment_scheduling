@@ -118,7 +118,8 @@ pickersRouter.use(requireAuth);
 
 pickersRouter.get("/providers", async (req, res, next) => {
   try {
-    const providers = await listProviders(req.user!);
+    const includeAll = req.query.all === "true";
+    const providers = await listProviders(req.user!, includeAll);
     res.json(providers);
   } catch (err) {
     next(err);

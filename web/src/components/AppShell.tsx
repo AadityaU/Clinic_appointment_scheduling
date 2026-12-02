@@ -62,6 +62,18 @@ export function AppShell({
               >
                 Schedule
               </Link>
+              {user.role === Role.PROVIDER && (
+                <Link
+                  href="/my-appointments"
+                  className={
+                    pathname.startsWith("/my-appointments")
+                      ? "font-medium text-slate-900"
+                      : "text-slate-600 hover:text-slate-900"
+                  }
+                >
+                  My Appointments
+                </Link>
+              )}
             </nav>
           </div>
 

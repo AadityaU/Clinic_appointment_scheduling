@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { AppointmentStatus } from "../enums";
+import type { SupportingProviderItem } from "./careTeam";
 
 export const transitionAppointmentSchema = z.object({
   to: z.nativeEnum(AppointmentStatus),
@@ -30,4 +31,5 @@ export interface AppointmentDetailResponse {
   archivedAt: string | null;
   clinicTz: string;
   allowedActions: AppointmentStatus[];
+  supportingProviders: SupportingProviderItem[];
 }

@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { CareTeamPanel } from "@/components/CareTeamPanel";
 import { NotesAndTimeline } from "@/components/NotesAndTimeline";
 import { ApiError, apiFetch } from "@/lib/api";
 
@@ -216,6 +217,8 @@ export default function AppointmentDetailPage() {
           </div>
         </div>
       )}
+
+      {appt && <CareTeamPanel appt={appt} onNotify={setToast} />}
 
       {appt && <NotesAndTimeline appointmentId={appt.id} onNotify={setToast} />}
 

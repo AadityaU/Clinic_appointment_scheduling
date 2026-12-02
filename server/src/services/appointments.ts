@@ -30,7 +30,16 @@ export async function getAppointmentDetail(
     include: {
       provider: { select: { id: true, displayName: true, specialty: true } },
       patient: { select: { id: true, fullName: true, phone: true, email: true } },
-      supportingProviders: { select: { providerId: true } },
+      supportingProviders: {
+        orderBy: { addedAt: "asc" },
+        select: {
+          providerId: true,
+          addedAt: true,
+          provider: {
+            select: { displayName: true, specialty: true },
+          },
+        },
+      },
     },
   });
 
@@ -72,6 +81,12 @@ export async function getAppointmentDetail(
     archivedAt: appt.archivedAt ? appt.archivedAt.toISOString() : null,
     clinicTz: getClinicTz(),
     allowedActions,
+    supportingProviders: appt.supportingProviders.map((sp) => ({
+      providerId: sp.providerId,
+      displayName: sp.provider.displayName,
+      specialty: sp.provider.specialty,
+      addedAt: sp.addedAt.toISOString(),
+    })),
   };
 }
 

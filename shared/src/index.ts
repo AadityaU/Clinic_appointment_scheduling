@@ -31,3 +31,12 @@ export {
   type AppointmentEventTypeValue,
   type TimelineEventItem,
 } from "./schemas/notes";
+export {
+  addSupportingProviderSchema,
+  myAppointmentsQuerySchema,
+  type AddSupportingProviderInput,
+  type SupportingProviderItem,
+  type CareTeamRole,
+  type MyAppointmentItem,
+  type MyAppointmentsResponse,
+} from "./schemas/careTeam";

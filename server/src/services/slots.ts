@@ -505,15 +505,18 @@ export async function getSchedule(
   };
 }
 
-export async function listProviders(actor: AuthUser): Promise<ProviderOption[]> {
-  if (actor.role === Role.PROVIDER && !actor.providerId) {
+export async function listProviders(
+  actor: AuthUser,
+  includeAll = false
+): Promise<ProviderOption[]> {
+  if (!includeAll && actor.role === Role.PROVIDER && !actor.providerId) {
     return [];
   }
 
   return prisma.provider.findMany({
     where: {
       active: true,
-      ...(actor.role === Role.PROVIDER && actor.providerId
+      ...(!includeAll && actor.role === Role.PROVIDER && actor.providerId
         ? { id: actor.providerId }
         : {}),
     },

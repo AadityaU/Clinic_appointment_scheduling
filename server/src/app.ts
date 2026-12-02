@@ -5,6 +5,7 @@ import { requireAuth } from "./middleware/auth";
 import { errorHandler } from "./middleware/errors";
 import { appointmentsRouter } from "./routes/appointments";
 import { authRouter } from "./routes/auth";
+import { appointmentCareTeamRouter, meRouter } from "./routes/careTeam";
 import { healthRouter } from "./routes/health";
 import { appointmentNotesRouter, notesRouter } from "./routes/notes";
 import {
@@ -30,8 +31,10 @@ export function createApp() {
     requireAuth,
     appointmentsRouter,
     appointmentsSlotRouter,
-    appointmentNotesRouter
+    appointmentNotesRouter,
+    appointmentCareTeamRouter
   );
+  app.use("/api/me", meRouter);
   app.use("/api/notes", notesRouter);
   app.use("/api/schedule", scheduleRouter);
   app.use("/api", pickersRouter);

@@ -88,13 +88,23 @@ export function NotesAndTimeline({
     queryFn: () => apiFetch<AuthUser>("/api/auth/me"),
   });
 
-  const { data: notes = [], isLoading: notesLoading } = useQuery({
+  const {
+    data: notes = [],
+    isLoading: notesLoading,
+    isError: notesIsError,
+    error: notesError,
+  } = useQuery({
     queryKey: ["appointment-notes", appointmentId],
     queryFn: () =>
       apiFetch<VisitNoteItem[]>(`/api/appointments/${appointmentId}/notes`),
   });
 
-  const { data: timeline = [], isLoading: timelineLoading } = useQuery({
+  const {
+    data: timeline = [],
+    isLoading: timelineLoading,
+    isError: timelineIsError,
+    error: timelineError,
+  } = useQuery({
     queryKey: ["appointment-timeline", appointmentId],
     queryFn: () =>
       apiFetch<TimelineEventItem[]>(
@@ -183,7 +193,14 @@ export function NotesAndTimeline({
           {notesLoading && (
             <p className="text-sm text-slate-500">Loading notes...</p>
           )}
-          {!notesLoading && notes.length === 0 && (
+          {notesIsError && (
+            <p className="text-sm text-red-600">
+              {notesError instanceof ApiError
+                ? notesError.message
+                : "Failed to load notes"}
+            </p>
+          )}
+          {!notesLoading && !notesIsError && notes.length === 0 && (
             <p className="text-sm text-slate-500">No visit notes yet.</p>
           )}
 
@@ -295,7 +312,14 @@ export function NotesAndTimeline({
           {timelineLoading && (
             <p className="text-sm text-slate-500">Loading timeline...</p>
           )}
-          {!timelineLoading && timeline.length === 0 && (
+          {timelineIsError && (
+            <p className="text-sm text-red-600">
+              {timelineError instanceof ApiError
+                ? timelineError.message
+                : "Failed to load timeline"}
+            </p>
+          )}
+          {!timelineLoading && !timelineIsError && timeline.length === 0 && (
             <p className="text-sm text-slate-500">No events recorded.</p>
           )}
 

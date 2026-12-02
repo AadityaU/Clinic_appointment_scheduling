@@ -80,7 +80,12 @@ export default function BulkGeneratePage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [result, setResult] = useState<BulkCreateSlotsResponse | null>(null);
 
-  const { data: providers = [] } = useQuery({
+  const {
+    data: providers = [],
+    isLoading: providersLoading,
+    isError: providersIsError,
+    error: providersError,
+  } = useQuery({
     queryKey: ["providers"],
     queryFn: () => apiFetch<ProviderOption[]>("/api/providers"),
   });
@@ -168,6 +173,27 @@ export default function BulkGeneratePage() {
           ← Back to Schedule
         </Link>
       </div>
+
+      {providersLoading && (
+        <p className="text-sm text-slate-600">Loading providers...</p>
+      )}
+
+      {providersIsError && (
+        <div
+          role="alert"
+          className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        >
+          {providersError instanceof ApiError
+            ? providersError.message
+            : "Failed to load providers"}
+        </div>
+      )}
+
+      {!providersLoading && !providersIsError && providers.length === 0 && (
+        <div className="rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-600">
+          No active providers available.
+        </div>
+      )}
 
       <form
         onSubmit={handleSubmit}

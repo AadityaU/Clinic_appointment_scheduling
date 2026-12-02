@@ -18,13 +18,14 @@ export default function HomePage() {
   });
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center p-6">
+    <div className="mx-auto max-w-2xl">
       <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
         <h1 className="text-2xl font-semibold tracking-tight">
           Clinic Appointment Scheduling
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          API proxy check via <code className="rounded bg-slate-100 px-1 py-0.5">/api/health</code>
+          API proxy check via{" "}
+          <code className="rounded bg-slate-100 px-1 py-0.5">/api/health</code>
         </p>
 
         <div className="mt-6 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm">
@@ -62,6 +63,6 @@ export default function HomePage() {
           )}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

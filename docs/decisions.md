@@ -1,36 +1,38 @@
 # Decisions
 
-Log the decisions that actually shaped this codebase — the ones where a real alternative existed and
-you picked one. At least five entries. For each: what you chose, what you rejected, and why. At least
-one entry must be a decision you later reversed — say what changed your mind. It can be any entry
-below, not necessarily the last one; add a **Later reversed:** line to whichever one it is.
+## 1. Split Express API (`server/`) and Next.js (`web/`) with `/api/*` rewrite
+- **Chose:** Separate Express API and Next.js App Router, with `web/next.config.ts` rewriting `/api/:path*` to `API_URL` and compiling `@clinic/shared` to CommonJS (`dist/`).
+- **Rejected:** Next.js Route Handlers calling Prisma directly, or CORS with cross-site cookies.
+- **Why:** Keeps all business logic in one Express service while making the `clinic_session` cookie first-party on the web origin.
 
-## Decision 1
+## 2. Slots and appointments in one `appointments` table
+- **Chose:** One `appointments` table where an unbooked slot has `status = OPEN` and `patient_id = NULL`, moving to `REQUESTED` when a patient attaches.
+- **Rejected:** Separate `availability_slots` and `appointments` tables.
+- **Why:** Prevents a slot and its booked appointment from drifting out of sync, and lets one `btree_gist` exclusion constraint guard both.
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+## 3. Double-booking enforced in Postgres plus app pre-check
+- **Chose:** `EXCLUDE USING gist (provider_id WITH =, tstzrange(starts_at, ends_at) WITH &&) WHERE (archived_at IS NULL AND status <> 'CANCELLED')` in `0002_constraints_and_triggers`, paired with an app-level pre-check in `server/src/services/slots.ts`.
+- **Rejected:** Application-only overlap queries.
+- **Why:** App queries race under concurrent inserts; `23P01` guarantees uniqueness in Postgres while the pre-check gives a readable `409` message (`"<Provider> already has a slot overlapping HH:mm–HH:mm on d MMM"`).
 
-## Decision 2
+## 4. Role permission matrix in pure domain functions
+- **Chose:** Pure functions in `server/src/domain/policy.ts` called at the top of every service function, with `web/` reading `GET /api/auth/me` only to decide what to show.
+- **Rejected:** Ad-hoc role checks inside Express route handlers or UI-only hiding.
+- **Why:** Every rule is unit-tested in `policy.test.ts` without HTTP or DB setup.
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+| Action | Front Desk | Scheduling Provider | Supporting Provider | Unrelated Provider |
+|---|---|---|---|---|
+| Create / edit / archive slot | Any provider | Own `providerId` only | No | No |
+| View appointment | All | Yes | Yes | No |
+| Transition → `CONFIRMED` | Yes | No | No | No |
+| Transition → `CHECKED_IN` / `COMPLETED` / `NO_SHOW` | No | Yes | No | No |
+| Transition → `CANCELLED` | Yes | Yes | No | No |
+| Reassign provider | Yes | No | No | No |
+| Manage care team | Yes | Yes | No | No |
+| Write visit note | No | Yes | Yes | No |
+| Edit visit note | No | Author only | Author only | No |
 
-## Decision 3
-
-- **Chose:**
-- **Rejected:**
-- **Why:**
-
-## Decision 4
-
-- **Chose:**
-- **Rejected:**
-- **Why:**
-
-## Decision 5
-
-- **Chose:**
-- **Rejected:**
-- **Why:**
+## 5. Optimistic concurrency on appointment status transitions
+- **Chose:** `prisma.appointment.updateMany({ where: { id, status: appt.status }, ... })` inside `prisma.$transaction` in `server/src/services/appointments.ts`, throwing `409 ConflictError` if `count === 0`.
+- **Rejected:** Unconditional `update({ where: { id } })` or `SELECT ... FOR UPDATE`.
+- **Why:** Prevents two users from applying conflicting transitions without raw SQL row locks.

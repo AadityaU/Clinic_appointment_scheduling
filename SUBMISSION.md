@@ -4,29 +4,33 @@ Fill this in and commit it. This is the first file we open.
 
 ## Links
 
-- **GitHub repository:** <public repo URL>
-- **Live application:** <deployed URL>
+- **GitHub repository:** https://github.com/AadityaU/Clinic_appointment_scheduling
+- **Live application:** *(not deployed yet — Phase 14)*
 
 ## Notes for the reviewer
 
-<Anything we should know before opening the link — e.g. your host sleeps when idle and the first
-request can take up to a minute.>
+*(To be updated after deployment in Phase 14.)*
 
 ## Demo credentials
 
+Seeded in `server/prisma/seed.ts` (default password from `SEED_PASSWORD`, `Demo@1234` locally):
+
 | Role | Email | Password |
 |------|-------|----------|
-| <role 1> | | |
-| <role 2> | | |
+| Front Desk | `priya@clinic.local` | `Demo@1234` |
+| Front Desk | `arjun@clinic.local` | `Demo@1234` |
+| Provider | `dr.rao@clinic.local` | `Demo@1234` |
+| Provider | `dr.mehta@clinic.local` | `Demo@1234` |
+| Provider | `dr.kapoor@clinic.local` | `Demo@1234` |
 
 ## Stack
 
 | Layer | What you used | Why |
 |-------|---------------|-----|
-| Frontend | | |
-| Backend | | |
-| Database | | |
-| Hosting | | |
+| Frontend | Next.js (App Router), TypeScript, Tailwind CSS, TanStack Query | Server-side auth check in layout + `/api/*` rewrite for first-party cookies |
+| Backend | Node.js, Express, TypeScript, Zod, Jose, Bcryptjs, Vitest | Clear separation of routes, services, and pure domain rules |
+| Database | PostgreSQL + Prisma ORM + raw SQL migrations | `btree_gist` exclusion constraint and append-only trigger live in Postgres |
+| Hosting | *(not deployed yet)* | Planned: Supabase + Render + Vercel |
 
 ## Goal checklist
 
@@ -34,19 +38,25 @@ Mark each honestly. Partial is fine — say what is partial.
 
 | # | Goal | Status | Notes |
 |---|------|--------|-------|
-| 1 | | Done / Partial / Not done | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
-| 9 | | | |
-| 10 | | | |
+| 1 | Accounts and roles | Done | Email/password auth, signed cookie, `policy.ts` enforced on server + `policy.test.ts` |
+| 2 | Appointment slots | Done | Slot CRUD, archive/restore, reassign, request, `/schedule` view, overlap `23P01` handling |
+| 3 | Visit notes | Not done | Planned for Phase 6 |
+| 4 | Appointment status | Done | `appointmentStateMachine.ts` (56 tests), optimistic concurrency, `/appointments/[id]` UI |
+| 5 | Care team | Not done | Schema table exists; routes/UI planned for Phase 7 |
+| 6 | Finding appointments | Not done | Planned for Phase 8 |
+| 7 | Bulk availability generation | Not done | Planned for Phase 9 |
+| 8 | A dashboard | Not done | Planned for Phase 10 |
+| 9 | History you cannot rewrite | Partial | `appointment_events` table, append-only trigger, and event writes in Phases 4–5 exist; timeline API/UI is Phase 6 |
+| 10 | Unconfirmed alerts | Not done | Schema table exists; logic/routes/UI planned for Phase 11 |
 
 ## How much time did you actually spend?
 
+*(To be filled at the end.)*
+
 ## What would you do next, with another 12 hours?
 
+*(To be filled at the end.)*
+
 ## What are you least happy with in this codebase, and why?
+
+*(To be filled at the end.)*

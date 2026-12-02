@@ -83,3 +83,16 @@ Added `appointmentStateMachine.ts` (`assertTransition`, `allowedNextStatuses`) w
 
 ### What I corrected
 `slots.test.ts` failed on `POST /api/appointments/:id/reassign` with `401` instead of `403` because both `appointmentsRouter` and `appointmentsSlotRouter` were mounted on `/api/appointments` with their own `requireAuth`, running `requireAuth` twice and exhausting the single-use `mockUserFindUnique` mock. Fixed by applying `requireAuth` once at `app.use("/api/appointments", requireAuth, appointmentsRouter, appointmentsSlotRouter)`; all 85 unit/route tests then passed.
+
+## Phase 6 — Visit Notes and Immutable Timeline
+
+### Prompt
+> PHASE 6 — Visit notes (Goal 3) and immutable timeline (Goal 9).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 6)
+
+### What I got
+Added `shared/src/schemas/notes.ts`, `server/src/services/notes.ts`, `server/src/routes/notes.ts` (`GET/POST /api/appointments/:id/notes`, `PATCH /api/notes/:id`, `GET /api/appointments/:id/timeline`), 5 supertest cases in `notes.test.ts`, and `web/src/components/NotesAndTimeline.tsx` on `/appointments/[id]`.
+
+### What I corrected
+Nothing failed; `build`, `typecheck`, `lint`, and all 90 unit/route tests passed (`db.integration.test.ts` still skipped without `DATABASE_URL`).
+

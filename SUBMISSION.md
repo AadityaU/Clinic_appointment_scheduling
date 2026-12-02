@@ -40,13 +40,13 @@ Mark each honestly. Partial is fine — say what is partial.
 |---|------|--------|-------|
 | 1 | Accounts and roles | Done | Email/password auth, signed cookie, `policy.ts` enforced on server + `policy.test.ts` |
 | 2 | Appointment slots | Done | Slot CRUD, archive/restore, reassign, request, `/schedule` view, overlap `23P01` handling |
-| 3 | Visit notes | Not done | Planned for Phase 6 |
+| 3 | Visit notes | Done | Care-team providers add notes (`POST /api/appointments/:id/notes`), authors edit (`PATCH /api/notes/:id`), shown oldest-first |
 | 4 | Appointment status | Done | `appointmentStateMachine.ts` (56 tests), optimistic concurrency, `/appointments/[id]` UI |
 | 5 | Care team | Not done | Schema table exists; routes/UI planned for Phase 7 |
 | 6 | Finding appointments | Not done | Planned for Phase 8 |
 | 7 | Bulk availability generation | Not done | Planned for Phase 9 |
 | 8 | A dashboard | Not done | Planned for Phase 10 |
-| 9 | History you cannot rewrite | Partial | `appointment_events` table, append-only trigger, and event writes in Phases 4–5 exist; timeline API/UI is Phase 6 |
+| 9 | History you cannot rewrite | Done | `appointment_events` append-only trigger, `GET /api/appointments/:id/timeline`, timeline UI in `CLINIC_TZ` |
 | 10 | Unconfirmed alerts | Not done | Schema table exists; logic/routes/UI planned for Phase 11 |
 
 ## How much time did you actually spend?

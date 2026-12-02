@@ -36,3 +36,9 @@
 - **Chose:** `prisma.appointment.updateMany({ where: { id, status: appt.status }, ... })` inside `prisma.$transaction` in `server/src/services/appointments.ts`, throwing `409 ConflictError` if `count === 0`.
 - **Rejected:** Unconditional `update({ where: { id } })` or `SELECT ... FOR UPDATE`.
 - **Why:** Prevents two users from applying conflicting transitions without raw SQL row locks.
+
+## 6. Snapshot note text in `NOTE_ADDED` without mutating it on edit
+- **Chose:** `addNote` in `server/src/services/notes.ts` writes a `NOTE_ADDED` event with `{ noteId, authorName, writtenAt, text }`; `editNote` updates `visit_notes.body` only and leaves the original `NOTE_ADDED` event untouched (with `NOTE_EDITED` deferred unless requested).
+- **Rejected:** Updating the earlier `NOTE_ADDED` event (blocked by the DB trigger anyway) or adding a `NOTE_EDITED` enum migration immediately.
+- **Why:** Preserves a strictly append-only timeline of what was originally written while keeping the schema clean until we decide whether edits also need timeline entries.
+

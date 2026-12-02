@@ -18,7 +18,6 @@
 7. Express returns `200` with the updated `AppointmentDetailResponse` (including refreshed `allowedActions`); TanStack Query updates the appointment cache and invalidates `["schedule"]`.
 
 ## What is not built yet
-- Visit notes and timeline UI/routes (Phase 6)
 - Supporting providers / care team UI/routes (Phase 7)
 - Server-side appointment search, filtering, sorting, and pagination (Phase 8)
 - Bulk slot generation and CSV export (Phase 9)

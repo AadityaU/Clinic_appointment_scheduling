@@ -38,5 +38,10 @@ Concise summary of each phase implemented so far.
   - `NO_SHOW` is allowed only from `CONFIRMED` when `now >= startsAt`; `CANCELLED` is allowed only from `REQUESTED` or `CONFIRMED` with a non-empty reason; illegal moves throw `422 InvalidTransitionError` explaining why.
   - Transitions use an optimistic-concurrency conditional update (`WHERE id = ? AND status = <expected>`) inside a transaction and return `409 ConflictError` if another user changed the status first.
 
+## Phase 6 — Visit Notes & Immutable Timeline
+- **What:** Added `GET/POST /api/appointments/:id/notes` (oldest-first, care-team providers only), `PATCH /api/notes/:id` (author only), `GET /api/appointments/:id/timeline` (chronological with actor name/role), and `NotesAndTimeline.tsx` on `/appointments/[id]`.
+- **Key guarantee:** Adding a note writes a `NOTE_ADDED` event snapshotting author, time, and text in the same transaction; editing a note only updates `visit_notes` and never alters the append-only event log.
+
+
 
 

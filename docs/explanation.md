@@ -1,0 +1,22 @@
+# Phase Explanations
+
+Concise summary of each phase implemented so far.
+
+## Phase 0 — Repository & Monorepo Scaffold
+- **What:** Initialized git with the assignment brief, then set up an npm workspaces monorepo with `shared/` (`@clinic/shared`), `server/` (Express + TypeScript + Vitest), and `web/` (Next.js App Router + Tailwind + TanStack Query).
+- **Key mechanism:** `web/next.config.ts` rewrites `/api/*` to `API_URL` (`http://localhost:4000` locally) so the browser only talks to one origin, avoiding CORS and third-party cookie issues.
+- **Verification:** `GET /api/health` tested via supertest in `server/` and rendered on the home page in `web/`.
+
+## Phase 1 — Database Schema, Constraints & Triggers
+- **What:** Defined the Prisma schema (`users`, `providers`, `patients`, `appointments`, `appointment_supporting_providers`, `visit_notes`, `appointment_events`, `alert_dismissals`), exported a singleton `PrismaClient` (`server/src/db.ts`), and wrote SQL migrations.
+- **Key database guarantees:**
+  - `btree_gist` exclusion constraint (`appointments_no_overlap_excl`) prevents double-booking for the same provider across active, non-cancelled slots.
+  - `CHECK` constraints enforce `ends_at > starts_at`, `patient_id` presence for non-`OPEN` appointments, and `cancel_reason` presence when `CANCELLED`.
+  - `BEFORE UPDATE OR DELETE` trigger on `appointment_events` enforces an append-only audit log.
+  - `pg_trgm` GIN index on `patients.full_name` supports fast case-insensitive patient search.
+
+## Phase 2 — Authentication
+- **What:** Added email/password login (`bcryptjs` + signed JWT in an `httpOnly`, `sameSite=lax` cookie via `jose`), `POST /api/auth/logout`, `GET /api/auth/me`, `requireAuth` / `requireRole` middleware, a minimal idempotent seed (2 front-desk + 3 provider accounts), and Next.js `/login` + `middleware.ts` auth guard + `AppShell`.
+- **Key security details:**
+  - Login always returns a generic `"invalid email or password"` `401` error so attackers cannot enumerate valid emails.
+  - Next.js `middleware.ts` redirects unauthenticated requests without `clinic_session` to `/login`, and `(app)/layout.tsx` forwards incoming cookies to `GET /api/auth/me` on the server to verify the session and load the user.

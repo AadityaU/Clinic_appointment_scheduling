@@ -50,7 +50,7 @@ export function AppShell({
                     : "text-slate-600 hover:text-slate-900"
                 }
               >
-                Home
+                Dashboard
               </Link>
               <Link
                 href="/schedule"

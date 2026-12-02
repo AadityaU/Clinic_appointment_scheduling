@@ -1,15 +1,85 @@
-# AI prompts
+# AI Prompts
 
-The prompts you actually used, in the order you used them, grouped by what you were trying to achieve. For each significant one: what you asked, what you got back, and what you had to correct.
+I planned the build with Claude (prompts in the "Planning" section, which I will paste in myself), then built it phase by phase in Antigravity using the starter prompts, reviewing each phase before moving on.
 
-Include at least one prompt that produced something wrong, and what you did about it.
+## Planning (with Claude)
 
-If you did not use AI at all, say so here, and describe your process instead.
+*(To be filled by me.)*
 
-## <What you were trying to achieve>
+## Phase 0 — Repository and Scaffold
 
 ### Prompt
+> You are helping me build a take-home assignment: a clinic appointment scheduling web app.
+> (full text: docs/ANTIGRAVITY_STARTER.md, Part A)
 
-### What you got
+> Load phase 0 from part B of ANTIGRAVITY_STARTER.md file give it to the agent and do as suggested
+> In the given repo push the made changes https://github.com/AadityaU/Clinic_appointment_scheduling.git
 
-### What you corrected
+> it is presenet under subfolder named docs
+
+### What I got
+Initialized git with the untouched brief (`fa9524d`), scaffolded the `shared`, `server`, and `web` workspaces (`26ae655`), wired `/api/health` through the Next.js rewrite, added `.env.example` files and `docs/DEVELOPMENT.md`, and pushed to `main`.
+
+### What I corrected
+`ANTIGRAVITY_STARTER.md` had been moved into `docs/`, so I pointed the agent to that folder. Verified with `npm run build`, `typecheck`, `lint`, and `vitest` (`health.test.ts` passed).
+
+## Phase 1 — Database Schema
+
+### Prompt
+> PHASE 1 — Database schema and migrations (server/ only). No UI yet.
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 1)
+
+### What I got
+Created `server/prisma/schema.prisma`, `0001_init` and `0002_constraints_and_triggers` SQL migrations (`btree_gist` exclusion constraint, `CHECK` constraints, `appointment_events` append-only trigger, `pg_trgm` index), `server/src/db.ts`, and `db.integration.test.ts`.
+
+### What I corrected
+Nothing failed in `prisma validate` or `prisma generate`. `db.integration.test.ts` (2 tests) was skipped because no local Postgres or `DATABASE_URL` is configured yet.
+
+## Phase 2 — Authentication
+
+### Prompt
+> now I will give the next phase along with it generate the explanation.md file in which it contain the explanation about each Phase that I provided to you in a concise format
+> PHASE 2 — Authentication.
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 2)
+
+### What I got
+Added `loginSchema` and `AuthUser` in `shared/`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `requireAuth`/`requireRole` middleware, `server/prisma/seed.ts`, Next.js `/login`, `web/src/middleware.ts`, `AppShell`, and `docs/explanation.md`.
+
+### What I corrected
+Nothing failed; verified with `build`, `typecheck`, `lint`, and `auth.test.ts` (5 supertest cases passing with `prisma.user.findUnique` mocked).
+
+## Phase 3 — Permission Policy
+
+### Prompt
+> PHASE 3 — Server-side permission policy (Goal 1). server/ only.
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 3)
+
+### What I got
+Implemented pure policy functions in `server/src/domain/policy.ts`, 12 Vitest cases in `policy.test.ts` covering every role/ownership row, and a permission table for `docs/decisions.md`.
+
+### What I corrected
+Nothing needed fixing; all 12 unit tests, `typecheck`, `lint`, and `build` passed.
+
+## Phase 4 — Appointment Slots
+
+### Prompt
+> PHASE 4 — Appointment slots (Goal 2).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 4)
+
+### What I got
+Added `shared/src/schemas/slots.ts`, `clinicTime.ts`, `services/slots.ts`, `routes/slots.ts`, `slots.test.ts`, and the `/schedule` page with create/edit, request-booking, and reassign dialogs.
+
+### What I corrected
+Nothing failed; verified with `build`, `typecheck`, `lint`, and `slots.test.ts` (6 supertest cases passing with mocked Prisma).
+
+## Phase 5 — Appointment Status Workflow
+
+### Prompt
+> PHASE 5 — Appointment status workflow (Goal 4).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 5)
+
+### What I got
+Added `appointmentStateMachine.ts` (`assertTransition`, `allowedNextStatuses`) with 56 unit tests, `GET /api/appointments/:id`, `POST /api/appointments/:id/transition` with optimistic-concurrency `updateMany`, `appointments.test.ts`, and `/appointments/[id]` UI.
+
+### What I corrected
+`slots.test.ts` failed on `POST /api/appointments/:id/reassign` with `401` instead of `403` because both `appointmentsRouter` and `appointmentsSlotRouter` were mounted on `/api/appointments` with their own `requireAuth`, running `requireAuth` twice and exhausting the single-use `mockUserFindUnique` mock. Fixed by applying `requireAuth` once at `app.use("/api/appointments", requireAuth, appointmentsRouter, appointmentsSlotRouter)`; all 85 unit/route tests then passed.

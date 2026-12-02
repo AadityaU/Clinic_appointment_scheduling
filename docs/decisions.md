@@ -67,6 +67,12 @@
 - **Rejected:** Making final-hour alerts non-dismissible (so they stay in the badge until confirmed or past start).
 - **Why:** If front desk actively dismisses an alert inside the final hour, they have already acknowledged it; both SQL (`HAVING`) and `isAlertVisible()` share this exact rule.
 
+## 12. `TRUNCATE ... CASCADE` in `seed.ts` instead of disabling the event trigger
+- **Chose:** `TRUNCATE TABLE ... RESTART IDENTITY CASCADE` at the start of `server/prisma/seed.ts` so reseeding wipes all tables cleanly.
+- **Rejected:** `ALTER TABLE appointment_events DISABLE TRIGGER appointment_events_immutable` followed by `DELETE` and re-enabling.
+- **Why:** `TRUNCATE` does not fire row-level `BEFORE DELETE` triggers, requires no `ALTER TABLE` privilege, and cannot accidentally leave the immutability trigger disabled if the seed fails mid-run.
+
+
 
 
 

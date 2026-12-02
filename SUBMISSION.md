@@ -22,6 +22,7 @@ Seeded in `server/prisma/seed.ts` (default password from `SEED_PASSWORD`, `Demo@
 | Provider | `dr.rao@clinic.local` | `Demo@1234` |
 | Provider | `dr.mehta@clinic.local` | `Demo@1234` |
 | Provider | `dr.kapoor@clinic.local` | `Demo@1234` |
+| Provider | `dr.iyer@clinic.local` | `Demo@1234` |
 
 ## Stack
 

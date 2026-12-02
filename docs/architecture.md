@@ -18,7 +18,7 @@
 7. Express returns `200` with the updated `AppointmentDetailResponse` (including refreshed `allowedActions`); TanStack Query updates the appointment cache and invalidates `["schedule"]`.
 
 ## What is not built yet
-- Realistic demo seed and production deployment (Phases 12–14)
+- Hardening pass and production deployment (Phases 13–14)
 
 ## What I chose not to build
 - Third-party auth providers (using local `bcryptjs` + signed `httpOnly` JWT cookies).

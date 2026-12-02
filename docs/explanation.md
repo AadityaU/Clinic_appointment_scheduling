@@ -62,6 +62,11 @@ Concise summary of each phase implemented so far.
 - **What:** Added `isAlertVisible()` in `server/src/domain/alerts.ts`, `GET /api/alerts`, `GET /api/alerts/count`, `POST /api/alerts/:appointmentId/dismiss` (`FRONT_DESK` only), `/alerts` UI, and a 60s-polling nav badge in `AppShell.tsx`.
 - **Key details:** Computed on read with one SQL `HAVING` query mirroring `isAlertVisible()`: `REQUESTED` appointments within 24h reappear in the final hour if dismissed earlier, and stay hidden if dismissed inside the final hour.
 
+## Phase 12 — Realistic Demo Seed
+- **What:** Replaced the minimal seed in `server/prisma/seed.ts` with an idempotent, relative-to-`now` physio clinic dataset (2 front-desk, 4 providers, 60 patients, 119 historical/today/next-24h appointments, and 264 open slots via `bulkCreateSlots()`).
+- **Key details:** Uses `TRUNCATE ... CASCADE` to bypass the row-level `BEFORE DELETE` trigger on `appointment_events` safely and varies weekly no-show rates so the 8-week chart has shape.
+
+
 
 
 

@@ -156,6 +156,19 @@ Added `shared/src/schemas/alerts.ts`, `isAlertVisible()` in `server/src/domain/a
 ### What I corrected
 In `alerts.integration.test.ts`, the initial `beforeAll` and test timed out at Vitest's default 10s/5s against Neon US-East-2, and the `idTooFar` fixture at +25h entered the 24h window when checked at +2h. Raised timeouts to 30s and moved `idTooFar` to +29h; `alerts.integration.test.ts` then passed against Neon, alongside all 115 unit/route tests, `next build`, `typecheck`, and `lint`.
 
+## Phase 12 — Realistic Demo Seed
+
+### Prompt
+> PHASE 12 — Realistic demo seed (server/prisma/seed.ts).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 12)
+
+### What I got
+Rewrote `server/prisma/seed.ts` to wipe with `TRUNCATE ... CASCADE`, seed 2 front-desk users, 4 physio providers, 60 patients, 119 historical/today/next-24h appointments (varying weekly no-show rates, visit notes, supporting providers, and full `appointment_events`), and 264 open slots over the next 2 weeks via `bulkCreateSlots()`.
+
+### What I corrected
+`npx prisma db seed` timed out at 5s on Neon pooler's default connect timeout; adding `connect_timeout=30` to `DATABASE_URL` in `server/.env` fixed it and the seed completed cleanly.
+
+
 
 
 

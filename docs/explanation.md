@@ -32,4 +32,11 @@ Concise summary of each phase implemented so far.
   - Overlap pre-checks and Postgres `23P01` exclusion-constraint catches both return a friendly `409 ConflictError`.
   - Every mutation writes its corresponding `appointment_events` row (`CREATED`, `SLOT_EDITED`, `ARCHIVED`, `RESTORED`, `REASSIGNED`, `STATUS_CHANGED`) inside the same `prisma.$transaction`.
 
+## Phase 5 — Appointment Status Workflow
+- **What:** Implemented `appointmentStateMachine.ts` (`assertTransition` + `allowedNextStatuses`), `GET /api/appointments/:id` (returning `allowedActions` filtered by policy and state machine), `POST /api/appointments/:id/transition`, and `/appointments/[id]` detail page with action buttons, cancel-reason dialog, and error toasts.
+- **Key guarantees:**
+  - `NO_SHOW` is allowed only from `CONFIRMED` when `now >= startsAt`; `CANCELLED` is allowed only from `REQUESTED` or `CONFIRMED` with a non-empty reason; illegal moves throw `422 InvalidTransitionError` explaining why.
+  - Transitions use an optimistic-concurrency conditional update (`WHERE id = ? AND status = <expected>`) inside a transaction and return `409 ConflictError` if another user changed the status first.
+
+
 

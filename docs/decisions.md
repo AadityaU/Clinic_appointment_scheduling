@@ -57,6 +57,12 @@
 - **Rejected:** Always inserting row-by-row (slow on Neon/Supabase) or failing the entire batch on a single collision.
 - **Why:** Keeps normal bulk runs to two `createMany` statements (`appointments` + `appointment_events`) while still returning a per-slot skip report under race conditions.
 
+## 10. SQL aggregates and `date_trunc` in `CLINIC_TZ` for `/api/dashboard`
+- **Chose:** Run `count` and `groupBy` via Prisma plus one `$queryRaw` using `date_trunc('week', starts_at AT TIME ZONE ...)` and `COUNT(*) FILTER (...)`, excluding `OPEN` and `CANCELLED` from `appointmentsToday`.
+- **Rejected:** Loading 8 weeks of appointment rows into Node.js and grouping in JS.
+- **Why:** Keeps memory constant as appointments grow and aligns Monday week boundaries in Postgres with `getClinicWeekBounds`.
+
+
 
 
 

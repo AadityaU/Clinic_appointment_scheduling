@@ -16,7 +16,7 @@ I split the work into small, verifiable phases from `docs/ANTIGRAVITY_STARTER.md
 | Phase 7 | Care team (supporting providers) + unified provider list | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 8 | Server-side search, filters, sort, pagination | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 9 | Bulk slot generation + CSV export | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
-| Phase 10 | Dashboard metrics + 8-week no-show chart | — | *(to fill)* | — | Not started |
+| Phase 10 | Dashboard metrics + 8-week no-show chart | 2026-12-02 | *(to fill)* | *(to fill)* | Done |
 | Phase 11 | Unconfirmed alerts + final-hour reappearance | — | *(to fill)* | — | Not started |
 | Phase 12 | Realistic demo seed relative to `now` | — | *(to fill)* | — | Not started |
 | Phase 13 | Hardening pass + 403 matrix tests | — | *(to fill)* | — | Not started |
@@ -24,4 +24,4 @@ I split the work into small, verifiable phases from `docs/ANTIGRAVITY_STARTER.md
 
 ## Why this order
 - **Schema and policy before UI:** Getting double-booking exclusion, append-only events, and role checks right in `server/` first avoids retrofitting permissions onto UI endpoints later.
-- **Deferred:** Dashboard and unconfirmed alerts are queued for Phases 10–11.
+- **Deferred:** Unconfirmed alerts are queued for Phase 11.

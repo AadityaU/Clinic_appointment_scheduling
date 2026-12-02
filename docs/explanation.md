@@ -54,6 +54,11 @@ Concise summary of each phase implemented so far.
 - **What:** Added `expandPattern()` (DST-safe in `CLINIC_TZ`, capped at 1000 slots), `POST /api/slots/bulk` (`FRONT_DESK` only) returning `{ created, skipped }`, `GET /api/schedule/export` (`text/csv`), `/schedule/bulk` pattern builder, and `Export CSV` link on `/schedule`.
 - **Key details:** Pre-partitions candidates against existing active bookings in one query, bulk-inserts with `createMany` + `CREATED` events in one transaction, and falls back to per-row inserts if `23P01` still fires concurrently.
 
+## Phase 10 — Dashboard & No-Show Chart
+- **What:** Added `GET /api/dashboard` (`server/src/services/dashboard.ts`) with `now` injected, Monday-starting week helpers in `clinicTime.ts`, and the `/` landing dashboard with 4 stat tiles, provider/status breakdowns, and a Recharts 8-week no-show chart.
+- **Key details:** All counts and weekly rates (`NO_SHOW / (COMPLETED + NO_SHOW + CHECKED_IN)`, `null` when 0) are aggregated in SQL and scoped to the logged-in provider when role is `PROVIDER`.
+
+
 
 
 

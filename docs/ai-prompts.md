@@ -132,6 +132,19 @@ Added `shared/src/schemas/bulk.ts`, `expandPattern()` in `server/src/domain/expa
 ### What I corrected
 Nothing failed in the Phase 9 code; `build`, `typecheck`, `lint`, and all 105 unit/route tests passed (`db.integration.test.ts` initially timed out at 5s on Neon pooler cold start during the combined run, then passed 2/2 when run directly).
 
+## Phase 10 — Dashboard
+
+### Prompt
+> PHASE 10 — Dashboard (Goal 8).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 10)
+
+### What I got
+Installed `recharts` in `web/`, added `shared/src/schemas/dashboard.ts`, `getClinicWeekBounds` + `getLastNWeekBuckets` in `server/src/lib/clinicTime.ts`, `server/src/services/dashboard.ts`, `GET /api/dashboard`, 4 unit/aggregate tests in `dashboard.test.ts`, and the dashboard landing page at `web/src/app/(app)/page.tsx`.
+
+### What I corrected
+`next build` initially failed with `Invariant: no direct app page entry found for /_not-found` from a stale `.next/` directory while `next dev` was active; clearing `web/.next` fixed the build. `typecheck`, `lint`, and all 109 unit/route tests passed.
+
+
 
 
 

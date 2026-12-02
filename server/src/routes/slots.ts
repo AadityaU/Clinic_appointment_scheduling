@@ -31,6 +31,13 @@ const patientQuerySchema = z.object({
   q: z.string().optional().default(""),
 });
 
+const providersQuerySchema = z.object({
+  all: z
+    .enum(["true", "false"])
+    .optional()
+    .transform((v) => v === "true"),
+});
+
 export const slotsRouter = Router();
 slotsRouter.use(requireAuth);
 
@@ -150,8 +157,8 @@ pickersRouter.use(requireAuth);
 
 pickersRouter.get("/providers", async (req, res, next) => {
   try {
-    const includeAll = req.query.all === "true";
-    const providers = await listProviders(req.user!, includeAll);
+    const { all } = providersQuerySchema.parse(req.query);
+    const providers = await listProviders(req.user!, all);
     res.json(providers);
   } catch (err) {
     next(err);

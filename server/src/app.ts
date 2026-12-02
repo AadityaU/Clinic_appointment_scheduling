@@ -2,7 +2,7 @@ import cookieParser from "cookie-parser";
 import express from "express";
 import helmet from "helmet";
 import { requireAuth } from "./middleware/auth";
-import { errorHandler } from "./middleware/errors";
+import { errorHandler, NotFoundError } from "./middleware/errors";
 import { alertsRouter } from "./routes/alerts";
 import { appointmentsRouter } from "./routes/appointments";
 import { authRouter } from "./routes/auth";
@@ -42,6 +42,9 @@ export function createApp() {
   app.use("/api/notes", notesRouter);
   app.use("/api/schedule", scheduleRouter);
   app.use("/api", pickersRouter);
+  app.use("/api", (_req, _res, next) => {
+    next(new NotFoundError("API route not found"));
+  });
 
   app.use(errorHandler);
 

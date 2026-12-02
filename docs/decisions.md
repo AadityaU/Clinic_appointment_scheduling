@@ -71,6 +71,7 @@
 - **Chose:** `TRUNCATE TABLE ... RESTART IDENTITY CASCADE` at the start of `server/prisma/seed.ts` so reseeding wipes all tables cleanly.
 - **Rejected:** `ALTER TABLE appointment_events DISABLE TRIGGER appointment_events_immutable` followed by `DELETE` and re-enabling.
 - **Why:** `TRUNCATE` does not fire row-level `BEFORE DELETE` triggers, requires no `ALTER TABLE` privilege, and cannot accidentally leave the immutability trigger disabled if the seed fails mid-run.
+- **Later reversed:** In Phase 2, `seed.ts` originally used `upsert` per user/provider without wiping existing rows. In Phase 12, I reversed that to `TRUNCATE ... CASCADE` + relative-to-`now` data so re-running the seed never leaves stale past appointments or duplicate alerts behind.
 
 
 

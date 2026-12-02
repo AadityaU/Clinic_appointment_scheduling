@@ -18,7 +18,6 @@
 7. Express returns `200` with the updated `AppointmentDetailResponse` (including refreshed `allowedActions`); TanStack Query updates the appointment cache and invalidates `["schedule"]`.
 
 ## What is not built yet
-- Unconfirmed appointment alerts (Phase 11)
 - Realistic demo seed and production deployment (Phases 12–14)
 
 ## What I chose not to build

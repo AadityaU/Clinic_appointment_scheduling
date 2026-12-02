@@ -62,6 +62,12 @@
 - **Rejected:** Loading 8 weeks of appointment rows into Node.js and grouping in JS.
 - **Why:** Keeps memory constant as appointments grow and aligns Monday week boundaries in Postgres with `getClinicWeekBounds`.
 
+## 11. Dismissal inside the final hour keeps the alert dismissed
+- **Chose:** An `alert_dismissals` row created before `starts_at - 1h` is overridden once `now >= starts_at - 1h`, while a dismissal created inside the final hour keeps the alert hidden.
+- **Rejected:** Making final-hour alerts non-dismissible (so they stay in the badge until confirmed or past start).
+- **Why:** If front desk actively dismisses an alert inside the final hour, they have already acknowledged it; both SQL (`HAVING`) and `isAlertVisible()` share this exact rule.
+
+
 
 
 

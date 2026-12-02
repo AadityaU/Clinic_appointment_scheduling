@@ -58,6 +58,11 @@ Concise summary of each phase implemented so far.
 - **What:** Added `GET /api/dashboard` (`server/src/services/dashboard.ts`) with `now` injected, Monday-starting week helpers in `clinicTime.ts`, and the `/` landing dashboard with 4 stat tiles, provider/status breakdowns, and a Recharts 8-week no-show chart.
 - **Key details:** All counts and weekly rates (`NO_SHOW / (COMPLETED + NO_SHOW + CHECKED_IN)`, `null` when 0) are aggregated in SQL and scoped to the logged-in provider when role is `PROVIDER`.
 
+## Phase 11 — Unconfirmed Appointment Alerts
+- **What:** Added `isAlertVisible()` in `server/src/domain/alerts.ts`, `GET /api/alerts`, `GET /api/alerts/count`, `POST /api/alerts/:appointmentId/dismiss` (`FRONT_DESK` only), `/alerts` UI, and a 60s-polling nav badge in `AppShell.tsx`.
+- **Key details:** Computed on read with one SQL `HAVING` query mirroring `isAlertVisible()`: `REQUESTED` appointments within 24h reappear in the final hour if dismissed earlier, and stay hidden if dismissed inside the final hour.
+
+
 
 
 

@@ -47,7 +47,7 @@ Mark each honestly. Partial is fine — say what is partial.
 | 7 | Bulk availability generation | Done | `expandPattern()` (DST-safe, 1000-slot cap), `POST /api/slots/bulk` with skip report, `GET /api/schedule/export` CSV, `/schedule/bulk` UI |
 | 8 | A dashboard | Done | `GET /api/dashboard` SQL aggregates (`CLINIC_TZ` Monday weeks), 4 stat tiles, provider/status breakdowns, Recharts 8-week no-show chart |
 | 9 | History you cannot rewrite | Done | `appointment_events` append-only trigger, `GET /api/appointments/:id/timeline`, timeline UI in `CLINIC_TZ` |
-| 10 | Unconfirmed alerts | Not done | Schema table exists; logic/routes/UI planned for Phase 11 |
+| 10 | Unconfirmed alerts | Done | Computed on read (`isAlertVisible` + SQL `HAVING`), final-hour reappearance, `FRONT_DESK` only, `/alerts` UI & 60s nav badge |
 
 ## How much time did you actually spend?
 

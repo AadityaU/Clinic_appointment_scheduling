@@ -11,7 +11,7 @@ Defined in `server/prisma/schema.prisma` and migrations `0001_init` and `0002_co
 - **`appointment_supporting_providers`**: `appointment_id` (uuid FK → `appointments.id`), `provider_id` (uuid FK → `providers.id`), `added_by` (uuid FK → `users.id`), `added_at` (timestamptz). Composite PK `(appointment_id, provider_id)`.
 - **`visit_notes`**: `id` (uuid PK), `appointment_id` (uuid FK → `appointments.id`), `author_user_id` (uuid FK → `users.id`), `body` (text), `created_at` (timestamptz), `updated_at` (timestamptz).
 - **`appointment_events`**: `id` (uuid PK), `appointment_id` (uuid FK → `appointments.id`), `actor_user_id` (uuid FK → `users.id`), `type` (`AppointmentEventType` enum), `from_status` (`AppointmentStatus` nullable), `to_status` (`AppointmentStatus` nullable), `payload` (jsonb nullable), `created_at` (timestamptz).
-- **`alert_dismissals`**: `id` (uuid PK), `appointment_id` (uuid FK → `appointments.id`), `dismissed_by` (uuid FK → `users.id`), `dismissed_at` (timestamptz). *(API routes not built yet.)*
+- **`alert_dismissals`**: `id` (uuid PK), `appointment_id` (uuid FK → `appointments.id`), `dismissed_by` (uuid FK → `users.id`), `dismissed_at` (timestamptz).
 
 ## Relationships
 - **1:1**: `users` ↔ `providers` (`providers.user_id` unique).

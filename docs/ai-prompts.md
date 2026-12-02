@@ -144,6 +144,19 @@ Installed `recharts` in `web/`, added `shared/src/schemas/dashboard.ts`, `getCli
 ### What I corrected
 `next build` initially failed with `Invariant: no direct app page entry found for /_not-found` from a stale `.next/` directory while `next dev` was active; clearing `web/.next` fixed the build. `typecheck`, `lint`, and all 109 unit/route tests passed.
 
+## Phase 11 — Unconfirmed Appointment Alerts
+
+### Prompt
+> PHASE 11 — Unconfirmed appointment alerts (Goal 10).
+> (full text: docs/ANTIGRAVITY_STARTER.md, Phase 11)
+
+### What I got
+Added `shared/src/schemas/alerts.ts`, `isAlertVisible()` in `server/src/domain/alerts.ts` (4 unit tests), `server/src/services/alerts.ts` (`listAlerts`, `getAlertCount`, `dismissAlert`), `server/src/routes/alerts.ts`, `alerts.test.ts` (2 supertest cases), `alerts.integration.test.ts` (SQL vs `isAlertVisible` agreement against Neon), `/alerts`, and the front-desk-only `Alerts` nav badge in `AppShell.tsx`.
+
+### What I corrected
+In `alerts.integration.test.ts`, the initial `beforeAll` and test timed out at Vitest's default 10s/5s against Neon US-East-2, and the `idTooFar` fixture at +25h entered the 24h window when checked at +2h. Raised timeouts to 30s and moved `idTooFar` to +29h; `alerts.integration.test.ts` then passed against Neon, alongside all 115 unit/route tests, `next build`, `typecheck`, and `lint`.
+
+
 
 
 

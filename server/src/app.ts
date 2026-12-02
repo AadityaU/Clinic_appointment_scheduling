@@ -1,7 +1,9 @@
 import cookieParser from "cookie-parser";
 import express from "express";
 import helmet from "helmet";
+import { requireAuth } from "./middleware/auth";
 import { errorHandler } from "./middleware/errors";
+import { appointmentsRouter } from "./routes/appointments";
 import { authRouter } from "./routes/auth";
 import { healthRouter } from "./routes/health";
 import {
@@ -22,7 +24,12 @@ export function createApp() {
   app.use("/api/health", healthRouter);
   app.use("/api/auth", authRouter);
   app.use("/api/slots", slotsRouter);
-  app.use("/api/appointments", appointmentsSlotRouter);
+  app.use(
+    "/api/appointments",
+    requireAuth,
+    appointmentsRouter,
+    appointmentsSlotRouter
+  );
   app.use("/api/schedule", scheduleRouter);
   app.use("/api", pickersRouter);
 

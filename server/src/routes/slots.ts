@@ -84,7 +84,6 @@ slotsRouter.post("/:id/request", async (req, res, next) => {
 });
 
 export const appointmentsSlotRouter = Router();
-appointmentsSlotRouter.use(requireAuth);
 
 appointmentsSlotRouter.post("/:id/reassign", async (req, res, next) => {
   try {

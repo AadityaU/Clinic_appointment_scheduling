@@ -17,3 +17,8 @@ export {
   type ScheduleProviderGroup,
   type ScheduleResponse,
 } from "./schemas/slots";
+export {
+  transitionAppointmentSchema,
+  type TransitionAppointmentInput,
+  type AppointmentDetailResponse,
+} from "./schemas/appointments";

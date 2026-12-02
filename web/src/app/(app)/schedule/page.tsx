@@ -124,6 +124,22 @@ export default function SchedulePage() {
           >
             New Slot
           </button>
+
+          {isFrontDesk && (
+            <Link
+              href="/schedule/bulk"
+              className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              Bulk Generate
+            </Link>
+          )}
+
+          <a
+            href={`/api/schedule/export?date=${date}`}
+            className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Export CSV
+          </a>
         </div>
       </div>
 

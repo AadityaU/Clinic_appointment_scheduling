@@ -40,6 +40,13 @@ export {
   type BulkSkippedSlot,
   type BulkCreateSlotsResponse,
 } from "./schemas/bulk";
+export type {
+  DashboardTiles,
+  ProviderBreakdownItem,
+  StatusBreakdownItem,
+  WeeklyNoShowPoint,
+  DashboardResponse,
+} from "./schemas/dashboard";
 export {
   createNoteSchema,
   updateNoteSchema,

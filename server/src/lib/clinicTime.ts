@@ -40,3 +40,48 @@ export function formatConflictWindow(startsAt: Date, endsAt: Date): string {
 export function computeSlotEnd(startsAt: Date, durationMinutes: number): Date {
   return addMinutes(startsAt, durationMinutes);
 }
+
+export function getClinicWeekBounds(
+  now: Date,
+  timeZone = getClinicTz()
+): { weekStartStr: string; weekStart: Date; weekEnd: Date } {
+  const todayStr = formatInTimeZone(now, timeZone, "yyyy-MM-dd");
+  const isoDay = Number(formatInTimeZone(now, timeZone, "i")); // 1=Mon..7=Sun
+  const mondayNoonUtc = addDays(parseISO(`${todayStr}T12:00:00Z`), -(isoDay - 1));
+  const weekStartStr = formatInTimeZone(mondayNoonUtc, "UTC", "yyyy-MM-dd");
+  const nextMondayStr = formatInTimeZone(
+    addDays(mondayNoonUtc, 7),
+    "UTC",
+    "yyyy-MM-dd"
+  );
+  return {
+    weekStartStr,
+    weekStart: fromZonedTime(`${weekStartStr}T00:00:00`, timeZone),
+    weekEnd: fromZonedTime(`${nextMondayStr}T00:00:00`, timeZone),
+  };
+}
+
+export function getLastNWeekBuckets(
+  now: Date,
+  weeks = 8,
+  timeZone = getClinicTz()
+): {
+  buckets: { weekStart: string; label: string }[];
+  rangeStart: Date;
+  rangeEnd: Date;
+} {
+  const { weekStartStr, weekEnd } = getClinicWeekBounds(now, timeZone);
+  const currentMondayNoonUtc = parseISO(`${weekStartStr}T12:00:00Z`);
+
+  const buckets: { weekStart: string; label: string }[] = [];
+  for (let i = weeks - 1; i >= 0; i--) {
+    const monday = addDays(currentMondayNoonUtc, -7 * i);
+    buckets.push({
+      weekStart: formatInTimeZone(monday, "UTC", "yyyy-MM-dd"),
+      label: formatInTimeZone(monday, "UTC", "d MMM"),
+    });
+  }
+
+  const rangeStart = fromZonedTime(`${buckets[0].weekStart}T00:00:00`, timeZone);
+  return { buckets, rangeStart, rangeEnd: weekEnd };
+}

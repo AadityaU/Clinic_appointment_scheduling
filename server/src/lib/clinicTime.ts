@@ -25,6 +25,10 @@ export function formatClinicDate(date: Date): string {
   return formatInTimeZone(date, getClinicTz(), "yyyy-MM-dd");
 }
 
+export function formatClinicDateTime(date: Date): string {
+  return formatInTimeZone(date, getClinicTz(), "d MMM yyyy, HH:mm");
+}
+
 export function formatConflictWindow(startsAt: Date, endsAt: Date): string {
   const tz = getClinicTz();
   const start = formatInTimeZone(startsAt, tz, "HH:mm");

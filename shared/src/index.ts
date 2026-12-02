@@ -22,3 +22,12 @@ export {
   type TransitionAppointmentInput,
   type AppointmentDetailResponse,
 } from "./schemas/appointments";
+export {
+  createNoteSchema,
+  updateNoteSchema,
+  type CreateNoteInput,
+  type UpdateNoteInput,
+  type VisitNoteItem,
+  type AppointmentEventTypeValue,
+  type TimelineEventItem,
+} from "./schemas/notes";

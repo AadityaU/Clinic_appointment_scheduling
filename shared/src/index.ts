@@ -47,6 +47,7 @@ export type {
   WeeklyNoShowPoint,
   DashboardResponse,
 } from "./schemas/dashboard";
+export type { AlertItem, AlertCountResponse } from "./schemas/alerts";
 export {
   createNoteSchema,
   updateNoteSchema,

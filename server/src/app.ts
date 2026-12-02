@@ -3,6 +3,7 @@ import express from "express";
 import helmet from "helmet";
 import { requireAuth } from "./middleware/auth";
 import { errorHandler } from "./middleware/errors";
+import { alertsRouter } from "./routes/alerts";
 import { appointmentsRouter } from "./routes/appointments";
 import { authRouter } from "./routes/auth";
 import { appointmentCareTeamRouter, meRouter } from "./routes/careTeam";
@@ -36,6 +37,7 @@ export function createApp() {
     appointmentCareTeamRouter
   );
   app.use("/api/me", meRouter);
+  app.use("/api/alerts", alertsRouter);
   app.use("/api/dashboard", dashboardRouter);
   app.use("/api/notes", notesRouter);
   app.use("/api/schedule", scheduleRouter);

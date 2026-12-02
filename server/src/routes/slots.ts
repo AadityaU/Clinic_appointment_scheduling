@@ -1,13 +1,16 @@
 import {
+  bulkCreateSlotsSchema,
   createSlotSchema,
   reassignAppointmentSchema,
   requestSlotSchema,
+  scheduleExportQuerySchema,
   scheduleQuerySchema,
   updateSlotSchema,
 } from "@clinic/shared";
 import { Router } from "express";
 import { z } from "zod";
 import { requireAuth } from "../middleware/auth";
+import { bulkCreateSlots, exportScheduleCsv } from "../services/bulkSlots";
 import {
   archiveSlot,
   createSlot,
@@ -36,6 +39,16 @@ slotsRouter.post("/", async (req, res, next) => {
     const input = createSlotSchema.parse(req.body);
     const slot = await createSlot(req.user!, input);
     res.status(201).json(slot);
+  } catch (err) {
+    next(err);
+  }
+});
+
+slotsRouter.post("/bulk", async (req, res, next) => {
+  try {
+    const input = bulkCreateSlotsSchema.parse(req.body);
+    const result = await bulkCreateSlots(req.user!, input);
+    res.status(201).json(result);
   } catch (err) {
     next(err);
   }
@@ -108,6 +121,25 @@ scheduleRouter.get("/", async (req, res, next) => {
       query.includeArchived ?? false
     );
     res.json(schedule);
+  } catch (err) {
+    next(err);
+  }
+});
+
+scheduleRouter.get("/export", async (req, res, next) => {
+  try {
+    const query = scheduleExportQuerySchema.parse(req.query);
+    const csv = await exportScheduleCsv(
+      req.user!,
+      query.date,
+      query.providerId
+    );
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="schedule-${query.date}.csv"`
+    );
+    res.send(csv);
   } catch (err) {
     next(err);
   }

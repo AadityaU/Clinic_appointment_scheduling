@@ -29,6 +29,18 @@ export {
   type AppointmentDetailResponse,
 } from "./schemas/appointments";
 export {
+  WEEKDAYS,
+  weeklyBlockSchema,
+  bulkCreateSlotsSchema,
+  scheduleExportQuerySchema,
+  type Weekday,
+  type WeeklyBlockInput,
+  type BulkCreateSlotsInput,
+  type BulkCreatedSlot,
+  type BulkSkippedSlot,
+  type BulkCreateSlotsResponse,
+} from "./schemas/bulk";
+export {
   createNoteSchema,
   updateNoteSchema,
   type CreateNoteInput,

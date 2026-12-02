@@ -1,2 +1,19 @@
 export { Role, AppointmentStatus } from "./enums";
 export { loginSchema, type LoginInput, type AuthUser } from "./schemas/auth";
+export {
+  createSlotSchema,
+  updateSlotSchema,
+  reassignAppointmentSchema,
+  newPatientSchema,
+  requestSlotSchema,
+  scheduleQuerySchema,
+  type CreateSlotInput,
+  type UpdateSlotInput,
+  type ReassignAppointmentInput,
+  type RequestSlotInput,
+  type ProviderOption,
+  type PatientOption,
+  type ScheduleSlot,
+  type ScheduleProviderGroup,
+  type ScheduleResponse,
+} from "./schemas/slots";
